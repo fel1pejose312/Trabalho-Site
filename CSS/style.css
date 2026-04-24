@@ -1,0 +1,658 @@
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background-color: #ff9100;
+    color: #000;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- ESTILO DO HEADER DE TODO O SITE --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #ff9100;
+    background-color: rgba(26, 26, 26, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
+
+header h1 {
+    color: #ff9100;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+}
+
+header nav ul li {
+    margin-left: 30px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+header nav ul li a:hover, 
+header nav ul li a.active {
+    color: #ff9100;
+    border-bottom: 2px solid #ff9100;
+    padding-bottom: 5px;
+}
+
+/* --- ESTILO DA LANDING PAGE --- */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.2) 80%), 
+                url('../Imagens/background-landingpage.jpg'); 
+    background-size: cover;
+    background-position: center right;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    margin-top: -85px;
+}
+
+.hero-content {
+    max-width: 700px;
+    z-index: 2;
+}
+
+.hero-content .tagline {
+    color: #ff9100;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.hero-content h2 {
+    color: white;
+    font-size: 4.5rem;
+    line-height: 1;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    color: #ccc;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.btn-hero {
+    display: inline-block;
+    background-color: #ff9100;
+    color: #000;
+    padding: 18px 45px;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 50px;
+    transition: 0.3s;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.btn-hero:hover {
+    background-color: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+}
+
+/* --- ESTILO CARDÁPIO --- */
+.vitrine-hamburguers {
+    display: flex;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+    gap: 45px;
+    width: 95%; 
+    max-width: 1500px;
+}
+
+.card-lanche {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-lanche:hover {
+    transform: translateY(-10px);
+    border-color: #ff9100;
+    box-shadow: 0 15px 45px rgba(255, 145, 0, 0.2);
+}
+
+.imagem-container {
+    width: 100%;
+    height:400px; 
+    background-color: #252525;
+    flex-shrink: 0;
+}
+
+.imagem-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-card {
+   padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.info-card h3 {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    font-weight: 900;
+}
+
+.info-card p {
+    color: #ccc;
+    font-size: 1.1rem; 
+    line-height: 1.5;
+    margin: 20px 0;
+    min-height: 60px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.preco {
+    font-size: 1.8rem;
+    color: #ff9100;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.botao-ver {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #ff9100;
+    color: #000;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-ver:hover {
+    background-color: #e68200;
+    transform: scale(1.05);
+}
+
+/* --- DETALHES HAMBURGUER'S --- */
+.detalhes-container {
+    max-width: 1300px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    background-color: #161616;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #222;
+    align-items: start;
+}
+
+.visual-burger {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.visual-burger img {
+    width: 100%;
+    max-width: 700px;
+    height: 660px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    display: block;
+    margin: 0 auto 30px auto;
+    border: 1px solid #333;
+}
+
+.texto-resumo h1 {
+    font-size: 3.5rem;
+    color: #ff9100;
+    margin-bottom: 10px;
+    line-height: 0.9;
+    font-weight: 900;
+}
+
+.tagline {
+    color: #ff9100;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.texto-resumo p {
+    color: #aaa;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    border-left: 3px solid #ff9100;
+    padding-left: 20px;
+}
+
+.badge-preco {
+    background: #ff9100;
+    color: #000;
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.badge-preco .valor {
+    font-size: 2.2rem;
+}
+
+.grupo-opcao {
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.grupo-opcao label {
+    display: block;
+    color: #ff9100;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.ponto-carne-container {
+    display: flex;
+    gap: 10px;
+}
+
+.ponto-carne-container input[type="radio"] {
+    display: none;
+}
+
+.ponto-btn {
+    flex: 1;
+    background: #2a2a2a;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.3s;
+    color: #999 !important;
+}
+
+.ponto-carne-container input[type="radio"]:checked + .ponto-btn {
+    border-color: #ff9100;
+    background: #33210d;
+    color: #ff9100 !important;
+}
+
+.radios label {
+    display: flex;
+    align-items: center;
+    background: #252525;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    cursor: pointer;
+    color: #eee !important;
+    text-transform: none !important;
+    line-height: 1;
+}
+
+.radios input[type="radio"] {
+    margin-right: 15px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #ff9100;
+    flex-shrink: 0;
+}
+
+.radios label:hover {
+    background: #2d2d2d;
+}
+
+.rodape-pedido {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.campo-qtd {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 30%;
+}
+
+.campo-qtd input {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 15px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.2rem;
+    width: 100%;
+}
+
+.btn-adicionar {
+    flex: 1;
+    background-color: #ff9100;
+    color: #000;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-adicionar:hover {
+    background-color: #e68200;
+}
+
+@media (max-width: 900px) {
+    .detalhes-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 30px;
+    }
+    
+    .visual-burger img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .visual-burger {
+        align-items: center;
+        text-align: center;
+    }
+
+    .texto-resumo p {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+/* --- TELA DE CADASTRO --- */
+.tela-cadastro {
+    min-height: 93vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('../Imagens/background-cadastro-login.jpg'); 
+    background-size: cover;
+    background-position: center;
+}
+
+.caixa-formulario {
+    background-color: rgba(30, 30, 30, 0.95); 
+    padding: 45px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.caixa-formulario h2 {
+    color: #ff9100;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 1.8rem; 
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #ddd; 
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    margin-left: 10px;
+}
+
+input {
+    background-color: #0f0f0f;
+    border: 1px solid #444;
+    padding: 12px 25px;
+    color: white;
+    
+    border-radius: 50px; 
+    
+    margin-bottom: 18px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+input:focus {
+    border-color: rgba(255, 145, 0, 0.7);
+    background-color: #080808;
+    box-shadow: 0 0 10px rgba(255, 145, 0, 0.1);
+}
+
+.btn-enviar {
+    background-color: #ff9100;
+    color: #000;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+    margin-top: 15px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-enviar:hover {
+    background-color: #e68200;
+    transform: none; 
+    font-weight: bold; 
+}
+
+.link-login {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.link-login a {
+    color: #ff9100;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.link-login a:hover {
+    text-decoration: underline;
+}
+
+/* --- TELA DE LOGIN --- */
+.tela-login {
+    min-height: 93vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('../Imagens/background-cadastro-login.jpg'); 
+    background-size: cover;
+    background-position: center;
+}
+
+.caixa-login {
+    background-color: rgba(30, 30, 30, 0.95); 
+    padding: 45px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.caixa-login h2 {
+    color: #ff9100;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 1.8rem; 
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.caixa-login label {
+    color: #ddd;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    display: block;
+    margin-left: 10px;
+}
+
+.caixa-login input {
+    width: 100%;
+    background-color: #0f0f0f;
+    border: 1px solid #444;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 50px; 
+    margin-bottom: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.caixa-login input:focus {
+    border-color: #ff9100;
+}
+
+.auxiliar-form {
+    text-align: right;
+    margin-top: -5px;
+    margin-bottom: 25px;
+}
+
+.link-esqueceu {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.link-esqueceu:hover {
+    color: #ff9100;
+}
+
+.chamada-cadastro {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.chamada-cadastro a {
+    color: #ff9100;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.chamada-cadastro a:hover {
+    text-decoration: underline;
+}
+
+/* --- ESTILO DA TELA DE RECUPERAÇÃO DE SENHA --- */
+.instrucao-recuperar {
+    color: #bbb;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.chamada-cadastro a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.chamada-cadastro a:hover {
+    gap: 12px;
+}

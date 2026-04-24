@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chica's Chicken - Jr's Burger</title>
+    <link rel="stylesheet" href="../../CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1>JR'S BURGER</h1>
+        <nav>
+            <ul>
+                <li><a href="../../index.html">Landing Page</a></li>
+                <li><a href="../cardapio.html" class="active">Cardápio</a></li>
+                <li><a href="../cadastro.html">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="detalhes-container">
+        <section class="visual-burger">
+            <div class="container-foto">
+                <img src="../../Imagens/chica's-chicken.jpg" alt="Chica's Chicken">
+            </div>
+            <div class="texto-resumo">
+                <h1>CHICA'S CHICKEN</h1>
+                <p class="tagline">A CROCÂNCIA QUE VOCÊ ADORA</p>
+                <p class="descricao-longa">
+                    Um suculento peito de frango empanado com uma receita secreta de especiarias, garantindo uma crocância inigualável. 
+                    Acompanhado de queijo derretido, alface fresca, tomates selecionados e o nosso exclusivo molho barbecue no pão brioche.
+                </p>
+                <div class="badge-preco">
+                    <span class="moeda">R$</span>
+                    <span class="valor">35,00</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="personalizacao">
+            <form>
+                <div class="grupo-opcao">
+                    <label>Ponto da Carne</label>
+                    <div class="ponto-carne-container">
+                        <input type="radio" name="ponto" id="mal" value="mal">
+                        <label for="mal" class="ponto-btn">Mal Passado</label>
+
+                        <input type="radio" name="ponto" id="medio" value="medio" checked>
+                        <label for="medio" class="ponto-btn">Ao Ponto</label>
+
+                        <input type="radio" name="ponto" id="bem" value="bem">
+                        <label for="bem" class="ponto-btn">Bem Passado</label>
+                    </div>
+                </div>
+
+                <div class="grupo-opcao">
+                    <label>Adicionar Batata?</label>
+                    <div class="radios">
+                        <label><input type="radio" name="batata" value="nenhuma" checked> Não, obrigado</label>
+                        <label><input type="radio" name="batata" value="p"> Batata P (+ R$ 8,00)</label>
+                        <label><input type="radio" name="batata" value="m"> Batata M (+ R$ 12,00)</label>
+                        <label><input type="radio" name="batata" value="g"> Batata G (+ R$ 15,00)</label>
+                    </div>
+                </div>
+
+                <div class="grupo-opcao">
+                    <label>Escolha seu Refrigerante</label>
+                    <div class="radios">
+                        <label><input type="radio" name="refri" value="nenhum" checked> Sem bebida</label>
+                        <label><input type="radio" name="refri" value="coca"> Coca-Cola 350ml (+ R$ 6,00)</label>
+                        <label><input type="radio" name="refri" value="guarana"> Guaraná 350ml (+ R$ 5,50)</label>
+                        <label><input type="radio" name="refri" value="agua"> Água Mineral (+ R$ 4,00)</label>
+                    </div>
+                </div>
+
+                <div class="rodape-pedido">
+                    <div class="campo-qtd">
+                        <label>Qtd:</label>
+                        <input type="number" name="quantidade" value="1" min="1" max="10">
+                    </div>
+                    <button type="submit" class="btn-adicionar">ADICIONAR AO PEDIDO</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
